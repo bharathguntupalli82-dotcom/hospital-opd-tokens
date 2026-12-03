@@ -1,0 +1,165 @@
+
+import java.util.Scanner;
+
+public class HospitalOPD {
+
+    // Module 2: Recursive patient registration
+    static int registerPatients(Scanner sc, int token, int remaining) {
+
+        // Base case
+        if (remaining == 0) {
+            System.out.println("\nAll patients registered!");
+            return 0;
+        }
+
+        // Recursive case
+        System.out.println("\n--- Patient Details ---");
+
+        System.out.print("Enter patient name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter patient age: ");
+        int age = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Enter department: ");
+        String department = sc.nextLine();
+
+        System.out.println("\nToken generated successfully!");
+        System.out.println("Token Number: " + token);
+        System.out.println("Patient Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Department: " + department);
+
+        return 1 + registerPatients(sc, token + 1, remaining - 1);
+    }
+
+    // Module 2: Recursive waiting-time calculation
+    static int calculateWaitingTime(int patients, int minutes) {
+
+        // Base case
+        if (patients == 0) {
+            return 0;
+        }
+
+        // Recursive case
+        return minutes + calculateWaitingTime(patients - 1, minutes);
+    }
+
+    // Module 1: Complexity analysis
+    static void displayAnalysis() {
+
+        System.out.println("\n--- MODULE 1: COMPLEXITY ANALYSIS ---");
+
+        System.out.println("\nPatient Registration:");
+        System.out.println("Time Complexity: O(n)");
+        System.out.println("Space Complexity: O(n)");
+
+        System.out.println("\nWaiting Time Calculation:");
+        System.out.println("Time Complexity: O(n)");
+        System.out.println("Space Complexity: O(n)");
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        int choice = 0;
+
+        do {
+            System.out.println("\n===== HOSPITAL OPD TOKEN SYSTEM =====");
+            System.out.println("1. Register Patients");
+            System.out.println("2. Calculate Waiting Time");
+            System.out.println("3. Display Complexity Analysis");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter your choice: ");
+
+            try {
+                choice = Integer.parseInt(sc.nextLine());
+
+                switch (choice) {
+
+                    case 1: {
+                        System.out.print("Enter number of patients: ");
+                        int n = Integer.parseInt(sc.nextLine());
+
+                        if (n < 0) {
+                            System.out.println("Invalid number of patients!");
+                        } else {
+                            int count = registerPatients(sc, 101, n);
+                            System.out.println("Total registered: " + count);
+                        }
+                        break;
+                    }
+
+                    case 2: {
+                        System.out.print("Enter number of waiting patients: ");
+                        int patients = Integer.parseInt(sc.nextLine());
+
+                        System.out.print("Enter consultation time per patient: ");
+                        int minutes = Integer.parseInt(sc.nextLine());
+
+                        if (patients < 0 || minutes < 0) {
+                            System.out.println("Invalid input!");
+                        } else {
+                            int total = calculateWaitingTime(patients, minutes);
+                            System.out.println("Total waiting time: " + total + " minutes");
+                        }
+                        break;
+                    }
+
+                    case 3: {
+                        displayAnalysis();
+                        break;
+                    }
+
+                    case 4: {
+                        System.out.println("Thank you for using Hospital OPD System!");
+                        break;
+                    }
+
+                    default: {
+                        System.out.println("Invalid choice!");
+                    }
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number!");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
+
+
+ouput:
+       
+      ===== HOSPITAL OPD TOKEN SYSTEM =====
+1. Register Patients
+2. Calculate Waiting Time
+3. Display Complexity Analysis
+4. Exit
+Enter your choice: 1
+Enter number of patients: 1
+
+--- Patient Details ---
+Enter patient name: bharath
+Enter patient age: 19
+Enter department: neuro     
+
+Token generated successfully!
+Token Number: 101
+Patient Name: bharath
+Age: 19
+Department: neuro
+
+All patients registered!
+Total registered: 1
+
+
+
+
+
+
+
